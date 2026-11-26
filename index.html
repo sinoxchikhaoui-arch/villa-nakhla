@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Villa Nakhla</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Visitez la Villa Nakhla, villa d'exception avec patio, salon marocain et piscine dans la Palmeraie de Marrakech. Atlas Prestige Immobilier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a 900vh scroll track pins a full-screen 3D stage; scroll moves the camera through the villa, captions sit bottom-left, a chapter rail sits right. Then listing sheet, visit form, footer. Single committed look: night stage + sand pages. */
+:root{
+  --night:#0E1530;
+  --ink:#151F3D;
+  --sand:#F4EADB;
+  --sand-2:#EBDDC8;
+  --majorelle:#4A43D6;
+  --majorelle-2:#3A34B5;
+  --saffron:#E9A23B;
+  --muted:#5E6680;
+  --line:rgba(21,31,61,.14);
+  --wa:#1FAF5A;
+  --display:"Syne","Arial Black",Arial,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --gl:max(clamp(16px,4vw,56px), env(safe-area-inset-left,0px));
+  --gr:max(clamp(16px,4vw,56px), env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1280px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:var(--body);white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--majorelle);color:#fff}
+.btn-primary:hover{background:var(--majorelle-2)}
+.btn-light{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06)}
+.btn-light:hover{border-color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top,0px);color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.site-header.solid{background:rgba(244,234,219,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px;padding-left:var(--gl);padding-right:var(--gr)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.brand small{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;display:block;margin-top:-2px}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;opacity:.8}
+.nav a:hover{opacity:1}
+
+/* Tour */
+.tour{position:relative;height:900vh;background:var(--night)}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--night)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(9,13,32,.72),rgba(9,13,32,0) 48%),linear-gradient(to bottom,rgba(9,13,32,.5),rgba(9,13,32,0) 20%)}
+.chapter{position:absolute;left:var(--gl);right:var(--gr);bottom:calc(clamp(32px,8vh,88px) + env(safe-area-inset-bottom,0px));max-width:600px;color:#fff;opacity:0;pointer-events:none;will-change:opacity,transform}
+.chapter.on{pointer-events:auto}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:2px;background:currentColor}
+.chapter h2{font-weight:800;font-size:clamp(2.4rem,6vw,4.8rem);line-height:.95;letter-spacing:-.03em;margin-top:14px}
+.chapter p{margin-top:16px;font-size:clamp(15.5px,1.4vw,18px);color:rgba(255,255,255,.86);max-width:46ch;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.chapter.hero h1{font-weight:800;font-size:clamp(3.4rem,11vw,9rem);line-height:.88;letter-spacing:-.04em;margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.facts span{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hint{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:14px;color:rgba(255,255,255,.8)}
+.mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.75);border-radius:12px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.final{background:rgba(14,21,48,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.final h2{font-size:clamp(2rem,4.5vw,3.4rem)}
+.price{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--saffron);margin-top:8px;font-variant-numeric:tabular-nums}
+.final .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+.rail{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:12px;background:none;border:0;color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 0}
+.rail button span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s}
+.rail button i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);transition:background .25s,transform .25s}
+.rail:hover button span,.rail button.active span{opacity:.9;transform:none}
+.rail button.active i{background:var(--saffron);border-color:var(--saffron);transform:scale(1.25)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.progress b{display:block;height:100%;width:0;background:var(--saffron)}
+.loader{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.75);font-family:var(--mono);font-size:13px;letter-spacing:.1em;background:var(--night);transition:opacity .6s}
+.loader.gone{opacity:0;pointer-events:none}
+
+/* Listing */
+section.block{padding-block:clamp(72px,10vw,130px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--majorelle);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--saffron)}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.sheet h2{font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:800;letter-spacing:-.035em;line-height:.95;margin-top:16px}
+.sheet .lede{margin-top:20px;color:var(--muted);max-width:44ch;font-size:17px}
+.big-price{margin-top:28px;font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big-price small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badges span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.badges span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wa)}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid var(--line)}
+.specs div{padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.specs div:nth-child(odd){padding-right:20px}
+.specs div:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+.specs dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.specs dd{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.7rem);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* Visit form */
+.visit{background:var(--night);color:var(--sand);border-radius:clamp(20px,3vw,36px);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
+.visit .eyebrow{color:var(--saffron)}
+.visit h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:800;letter-spacing:-.035em;line-height:.98;margin-top:16px}
+.visit-intro p{margin-top:18px;opacity:.75;max-width:40ch}
+.agent{display:flex;gap:14px;align-items:center;margin-top:30px;padding:16px;border-radius:18px;background:rgba(244,234,219,.07);border:1px solid rgba(244,234,219,.14)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--majorelle);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;flex:none}
+.agent b{display:block}
+.agent span{font-size:14px;opacity:.7}
+.copy-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.copy-btn{font:inherit;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgba(244,234,219,.3);background:transparent;color:inherit;border-radius:999px;padding:3px 10px;cursor:pointer}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.field input,.field select,.field textarea{font:inherit;font-size:15px;color:var(--sand);background:rgba(244,234,219,.07);border:1px solid rgba(244,234,219,.2);border-radius:14px;padding:13px 14px;width:100%;color-scheme:dark}
+.field select option{color:#151F3D;background:#fff}
+.field textarea{min-height:100px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--saffron)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(244,234,219,.4)}
+.form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.form-foot small{opacity:.6;font-size:13px;max-width:34ch}
+.error{grid-column:1/-1;color:#FFB27A;font-size:14px}
+.success{background:rgba(244,234,219,.07);border:1px solid rgba(244,234,219,.18);border-radius:20px;padding:28px;align-self:start}
+.success h3{font-size:1.6rem}
+.success p{opacity:.75;margin-top:8px}
+
+footer{padding-block:clamp(56px,8vw,96px) calc(32px + env(safe-area-inset-bottom,0px))}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot h4{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.foot .lead{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height:1.1;max-width:16ch}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.wa-float svg{width:24px;height:24px}
+
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at 50% 30%,#2B3A7A,#0E1530)}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .bar .btn{margin-left:auto;padding:10px 16px;font-size:14px}
+  .rail{display:none}
+  .sheet,.visit{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .form{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr}
+  .specs div:nth-child(even){padding-left:0;border-left:0}
+  .wa-float span{display:none}
+  .wa-float{padding:14px}
+  .chapter{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="site-header" id="header">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Atlas Prestige Immobilier, retour en haut">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="var(--saffron)"><rect x="7" y="7" width="18" height="18"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)"/></g><rect x="12" y="12" width="8" height="8" fill="var(--majorelle)" transform="rotate(45 16 16)"/></svg>
+      <span>Atlas Prestige<small>Immobilier · Marrakech</small></span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <a href="#top">Visite 3D</a>
+      <a href="#fiche">Fiche du bien</a>
+      <a href="#rdv">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#rdv">Planifier une visite</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="tour" id="tour" aria-label="Visite virtuelle de la villa">
+    <div class="stage">
+      <canvas id="scene" aria-label="Visite 3D de la villa, pilotée par le défilement de la page"></canvas>
+      <div class="scrim"></div>
+
+      <div class="chapter hero on" data-in="-1" data-out="0.07" style="opacity:1">
+        <p class="kicker">Exclusivité · Palmeraie de Marrakech</p>
+        <h1>Villa Nakhla</h1>
+        <div class="facts"><span>420 m²</span><span>5 chambres</span><span>Terrain 1 800 m²</span><span>Piscine 12 × 5 m</span></div>
+        <div class="hint"><span class="mouse" aria-hidden="true"></span>Faites défiler pour visiter la villa</div>
+      </div>
+      <div class="chapter" data-in="0.13" data-out="0.27">
+        <p class="kicker">01 · L'entrée</p>
+        <h2>Une arche de 3,2 mètres.</h2>
+        <p>Une porte en cèdre peinte en bleu Majorelle, entre deux palmiers centenaires. L'allée en pierre vous mène jusqu'au seuil.</p>
+      </div>
+      <div class="chapter" data-in="0.33" data-out="0.47">
+        <p class="kicker">02 · Le patio</p>
+        <h2>Le ciel au cœur de la maison.</h2>
+        <p>Un patio à ciel ouvert, une fontaine en zellige de Fès et quatre orangers. Toutes les pièces reçoivent la lumière du jour.</p>
+      </div>
+      <div class="chapter" data-in="0.53" data-out="0.67">
+        <p class="kicker">03 · Le salon marocain</p>
+        <h2>85 m² sous 4 m de plafond.</h2>
+        <p>Murs en tadelakt, sedari sur mesure, lanternes en laiton. Trois arches s'ouvrent en grand sur la terrasse.</p>
+      </div>
+      <div class="chapter" data-in="0.72" data-out="0.85">
+        <p class="kicker">04 · La piscine</p>
+        <h2>12 mètres face à l'Atlas.</h2>
+        <p>Bassin chauffé, terrasse en pierre de Taroudant et vue dégagée sur les sommets enneigés en hiver.</p>
+      </div>
+      <div class="chapter" data-in="0.91" data-out="9">
+        <div class="final">
+          <p class="kicker">Villa Nakhla · Réf. AP-2417</p>
+          <h2>Elle peut être à vous.</h2>
+          <p class="price">8 900 000 MAD</p>
+          <div class="facts"><span>Titre foncier</span><span>Meublée</span><span>Disponible</span></div>
+          <div class="row">
+            <a class="btn btn-primary" href="#rdv">Planifier une visite</a>
+            <a class="btn btn-light" href="#fiche">Voir la fiche complète</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail" id="rail" aria-label="Étapes de la visite">
+        <button type="button" data-p="0"><span>Extérieur</span><i></i></button>
+        <button type="button" data-p="0.2"><span>Entrée</span><i></i></button>
+        <button type="button" data-p="0.4"><span>Patio</span><i></i></button>
+        <button type="button" data-p="0.6"><span>Salon</span><i></i></button>
+        <button type="button" data-p="0.78"><span>Piscine</span><i></i></button>
+        <button type="button" data-p="1"><span>Vue d'ensemble</span><i></i></button>
+      </div>
+      <div class="progress" aria-hidden="true"><b id="bar"></b></div>
+      <div class="loader" id="loader">Préparation de la visite…</div>
+    </div>
+  </section>
+
+  <section class="block" id="fiche" aria-labelledby="fiche-title">
+    <div class="wrap sheet">
+      <div>
+        <p class="eyebrow">Fiche du bien · Réf. AP-2417</p>
+        <h2 id="fiche-title">Villa Nakhla, Palmeraie.</h2>
+        <p class="lede">Villa contemporaine d'inspiration riad sur un terrain arboré de 1 800 m², à 15 minutes de la place Jemaa el-Fna. Vendue meublée, prête à habiter ou à louer en saisonnier.</p>
+        <p class="big-price"><small>Prix de vente</small>8 900 000 MAD</p>
+        <div class="badges"><span>Titre foncier</span><span>Sans travaux</span><span>Visite sous 48 h</span></div>
+      </div>
+      <dl class="specs">
+        <div><dt>Surface habitable</dt><dd>420 m²</dd></div>
+        <div><dt>Terrain</dt><dd>1 800 m²</dd></div>
+        <div><dt>Chambres</dt><dd>5 suites</dd></div>
+        <div><dt>Salles de bain</dt><dd>5 + hammam</dd></div>
+        <div><dt>Piscine</dt><dd>12 × 5 m, chauffée</dd></div>
+        <div><dt>Salon</dt><dd>85 m²</dd></div>
+        <div><dt>Aéroport Menara</dt><dd>20 min</dd></div>
+        <div><dt>Médina</dt><dd>15 min</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="rdv" aria-labelledby="rdv-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="visit">
+        <div class="visit-intro">
+          <p class="eyebrow">Visite privée</p>
+          <h2 id="rdv-title">Venez la voir en vrai.</h2>
+          <p>Choisissez un créneau. Votre conseiller vous confirme la visite par WhatsApp le jour même.</p>
+          <div class="agent">
+            <div class="avatar" aria-hidden="true">YB</div>
+            <div>
+              <b>Yasmine Bennani</b>
+              <span>Conseillère, Atlas Prestige</span>
+              <div class="copy-row"><span class="mono" id="phone">+212 6 12 34 56 78</span><button class="copy-btn" type="button" id="copy-phone">Copier</button></div>
+            </div>
+          </div>
+        </div>
+        <form class="form" id="visit-form" novalidate>
+          <div class="field"><label for="f-name">Nom complet</label><input id="f-name" name="name" autocomplete="name" placeholder="Karim El Idrissi"></div>
+          <div class="field"><label for="f-tel">Téléphone WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+          <div class="field"><label for="f-date">Date souhaitée</label><input id="f-date" name="date" type="date"></div>
+          <div class="field"><label for="f-slot">Créneau</label><select id="f-slot" name="slot"><option>Matin (9 h – 12 h)</option><option selected>Après-midi (14 h – 18 h)</option><option>Samedi</option></select></div>
+          <div class="field full"><label for="f-msg">Message (facultatif)</label><textarea id="f-msg" name="msg" placeholder="Je souhaite aussi connaître les charges annuelles et la possibilité de location saisonnière."></textarea></div>
+          <p class="error" id="f-error" hidden></p>
+          <div class="form-foot">
+            <small>Vos coordonnées servent uniquement à organiser la visite.</small>
+            <button class="btn btn-primary" type="submit">Demander la visite</button>
+          </div>
+        </form>
+        <div class="success" id="f-success" hidden>
+          <h3 id="f-success-title">Merci.</h3>
+          <p>Mode démo : sur le site final, la demande arrive directement sur le WhatsApp de l'agence.</p>
+          <button class="btn btn-light" type="button" id="f-reset" style="margin-top:18px">Nouvelle demande</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><p class="lead">Les plus belles adresses de Marrakech.</p></div>
+      <div><h4>Agence</h4><p>Rue de la Liberté, Guéliz<br>Marrakech 40000</p><p style="color:var(--muted);margin-top:8px">Lun – Sam · 9 h – 19 h</p></div>
+      <div><h4>Contact</h4><p class="mono">+212 6 12 34 56 78</p><p>contact@atlasprestige.ma</p></div>
+    </div>
+    <div class="legal"><span>© 2026 Atlas Prestige Immobilier · Site de démonstration</span><a href="#top" style="text-decoration:none">Revenir à la visite ↑</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/212612345678" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  /* ---------- page UI (works even without WebGL) ---------- */
+  var header=document.getElementById('header'), tour=document.getElementById('tour');
+  var chapters=[].slice.call(document.querySelectorAll('.chapter'));
+  var railBtns=[].slice.call(document.querySelectorAll('#rail button'));
+  var bar=document.getElementById('bar');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function trackLen(){return Math.max(1,tour.offsetHeight-window.innerHeight)}
+  function scrollProgress(){var r=tour.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/trackLen()))}
+  function onScroll(){header.classList.toggle('solid',tour.getBoundingClientRect().bottom<80)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  railBtns.forEach(function(b){b.addEventListener('click',function(){
+    var top=tour.getBoundingClientRect().top+window.scrollY;
+    window.scrollTo({top:top+parseFloat(b.dataset.p)*trackLen(),behavior:reduce?'auto':'smooth'});
+  })});
+
+  function smooth(e0,e1,x){var t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t)}
+  function updateUI(p){
+    var F=0.035;
+    chapters.forEach(function(c){
+      var a=parseFloat(c.dataset.in),b=parseFloat(c.dataset.out);
+      var o=Math.min(smooth(a-F,a+F,p),1-smooth(b-F,b+F,p));
+      c.style.opacity=o.toFixed(3);
+      c.style.transform='translateY('+((1-o)*18).toFixed(1)+'px)';
+      c.classList.toggle('on',o>0.5);
+    });
+    bar.style.width=(p*100).toFixed(2)+'%';
+    var idx=0;railBtns.forEach(function(b,i){if(p>=parseFloat(b.dataset.p)-0.08)idx=i});
+    railBtns.forEach(function(b,i){b.classList.toggle('active',i===idx)});
+  }
+
+  /* form + copy */
+  var form=document.getElementById('visit-form'),err=document.getElementById('f-error'),ok=document.getElementById('f-success');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=form.name.value.trim(),t=form.tel.value.replace(/\s/g,'');
+    if(!n){err.textContent='Indiquez votre nom pour que le conseiller sache qui appeler.';err.hidden=false;form.name.focus();return}
+    if(!/^(\+?212|0)[5-7]\d{8}$/.test(t)){err.textContent='Ce numéro semble incomplet. Format attendu : 06 12 34 56 78 ou +212 6 12 34 56 78.';err.hidden=false;form.tel.focus();return}
+    err.hidden=true;document.getElementById('f-success-title').textContent='Merci, '+n.split(' ')[0]+'.';
+    form.hidden=true;ok.hidden=false;
+  });
+  document.getElementById('f-reset').addEventListener('click',function(){form.reset();ok.hidden=true;form.hidden=false});
+  var cp=document.getElementById('copy-phone');
+  cp.addEventListener('click',function(){
+    var el=document.getElementById('phone'),txt=el.textContent;
+    var done=function(){cp.textContent='Copié';setTimeout(function(){cp.textContent='Copier'},1500)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel)}else sel();
+  });
+  var d=document.getElementById('f-date');var tm=new Date(Date.now()+864e5*2);d.value=tm.toISOString().slice(0,10);d.min=new Date().toISOString().slice(0,10);
+
+  /* ---------- 3D scene ---------- */
+  var canvas=document.getElementById('scene'),loader=document.getElementById('loader');
+  function noGL(){loader.remove();var n=document.createElement('div');n.className='nogl';n.innerHTML='<p>La visite 3D a besoin de WebGL, désactivé sur cet appareil.<br>Faites défiler pour lire la visite et la fiche du bien.</p>';canvas.parentNode.insertBefore(n,canvas.nextSibling);
+    function loop(){updateUI(scrollProgress());requestAnimationFrame(loop)}loop();}
+  if(!window.THREE){noGL();return}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'})}catch(e){noGL();return}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+
+  var scene=new THREE.Scene();
+  function gradTex(stops){var c=document.createElement('canvas');c.width=4;c.height=512;var g=c.getContext('2d');var gr=g.createLinearGradient(0,0,0,512);stops.forEach(function(s){gr.addColorStop(s[0],s[1])});g.fillStyle=gr;g.fillRect(0,0,4,512);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+  scene.background=gradTex([[0,'#4F86C6'],[.45,'#9FC2E2'],[.78,'#EFCFA9'],[1,'#F5D9BA']]);
+  scene.fog=new THREE.Fog(0xEED3B4,70,280);
+  var camera=new THREE.PerspectiveCamera(55,1,.1,700);
+
+  scene.add(new THREE.HemisphereLight(0xD3E5F7,0xC79E74,.8));
+  scene.add(new THREE.AmbientLight(0xFFF1E0,.22));
+  var sun=new THREE.DirectionalLight(0xFFDDB0,1.55);sun.position.set(-30,40,26);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-38;sc.right=38;sc.top=38;sc.bottom=-38;sc.near=1;sc.far=130;sun.shadow.bias=-.0005;sun.shadow.normalBias=.03;
+  scene.add(sun);
+  [[0,3.2,7,.9],[-6,3.3,-7,1.1],[5,3.3,-7,.8]].forEach(function(l){var p=new THREE.PointLight(0xFFC07A,l[3],13,1.5);p.position.set(l[0],l[1],l[2]);scene.add(p)});
+
+  function M(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9,metalness:0},o||{}))}
+  function texZellige(){var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');g.fillStyle='#F3EEE4';g.fillRect(0,0,256,256);
+    for(var y=0;y<4;y++)for(var x=0;x<4;x++){var cx=x*64+32,cy=y*64+32;g.save();g.translate(cx,cy);g.fillStyle='#2D45B8';g.fillRect(-17,-17,34,34);g.rotate(Math.PI/4);g.fillRect(-17,-17,34,34);g.fillStyle='#F3EEE4';g.fillRect(-8,-8,16,16);g.rotate(-Math.PI/4);g.fillStyle='#E3A13A';g.fillRect(-4,-4,8,8);g.restore();
+      g.save();g.translate(x*64,y*64);g.rotate(Math.PI/4);g.fillStyle='#2E8C80';g.fillRect(-7,-7,14,14);g.restore();}
+    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+  function texCarpet(){var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');g.fillStyle='#9C2E2A';g.fillRect(0,0,256,256);
+    g.strokeStyle='#E3A13A';g.lineWidth=10;g.strokeRect(12,12,232,232);g.strokeStyle='#22306E';g.lineWidth=6;g.strokeRect(30,30,196,196);
+    g.fillStyle='#EAD9BE';for(var i=0;i<3;i++)for(var j=0;j<3;j++){g.save();g.translate(78+i*50,78+j*50);g.rotate(Math.PI/4);g.fillRect(-12,-12,24,24);g.fillStyle='#22306E';g.fillRect(-5,-5,10,10);g.fillStyle='#EAD9BE';g.restore();}
+    var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+
+  var zel=texZellige(),zelFloor=zel.clone();zelFloor.needsUpdate=true;zelFloor.repeat.set(4,4);
+  var zelBase=zel.clone();zelBase.needsUpdate=true;zelBase.repeat.set(6,1);
+  var mat={
+    wall:M(0xF2E9DC),roof:M(0xEDE3D5),floor:M(0xE2CFB5,{roughness:.55}),zel:M(0xffffff,{map:zelFloor,roughness:.4}),zelB:M(0xffffff,{map:zelBase,roughness:.4}),
+    blue:M(0x2B44B8,{roughness:.6}),wood:M(0x7E5235,{roughness:.7}),brass:M(0xC9A04E,{metalness:.75,roughness:.35}),sand:M(0xD9BE97),
+    lawn:M(0x7F9A57),stone:M(0xDCCAB0,{roughness:.85}),cope:M(0xF0E7DA),
+    water:M(0x37B3C8,{roughness:.12,metalness:.1,emissive:0x0D5868,emissiveIntensity:.35}),
+    dglass:M(0x2D4257,{roughness:.2,metalness:.35}),leaf:M(0x4E7A44,{side:THREE.DoubleSide}),leaf2:M(0x5F8C4C),trunk:M(0x8A6A4C),
+    cream:M(0xF3EADB),saffron:M(0xE3A13A),teal:M(0x2E8C80),terra:M(0xB8643C),orange:M(0xF08A24),
+    carpet:M(0xffffff,{map:texCarpet()}),glow:new THREE.MeshStandardMaterial({color:0xFFD9A0,emissive:0xFFB35A,emissiveIntensity:1.6}),
+    mount:M(0xC9AE9E),snow:M(0xF7F3EE)
+  };
+
+  function add(m,cast){m.castShadow=cast!==false;m.receiveShadow=true;scene.add(m);return m}
+  function box(w,h,d,m,x,y,z,cast){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return add(o,cast)}
+  function cyl(rt,rb,h,seg,m,x,y,z){var o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);return add(o)}
+
+  /* walls with arched doors (cut into the outline) and arched windows (holes) */
+  function wall(width,H,doors,wins,T){
+    var s=new THREE.Shape();s.moveTo(0,0);
+    doors.slice().sort(function(a,b){return a.cx-b.cx}).forEach(function(d){var r=d.w/2;s.lineTo(d.cx-r,0);s.lineTo(d.cx-r,d.h);s.absarc(d.cx,d.h,r,Math.PI,0,true);s.lineTo(d.cx+r,0)});
+    s.lineTo(width,0);s.lineTo(width,H);s.lineTo(0,H);s.lineTo(0,0);
+    wins.forEach(function(w){var r=w.w/2,p=new THREE.Path();p.moveTo(w.cx-r,w.b);p.lineTo(w.cx+r,w.b);p.lineTo(w.cx+r,w.h);p.absarc(w.cx,w.h,r,0,Math.PI,false);p.lineTo(w.cx-r,w.b);s.holes.push(p)});
+    return new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:T,bevelEnabled:false,curveSegments:24}),mat.wall);
+  }
+  function place(m,x,z,rot){m.position.set(x,0,z);m.rotation.y=rot||0;add(m)}
+  var H=4,T=.35,R=Math.PI/2;
+  var win=function(cx){return{cx:cx,w:1.5,b:1,h:2.25}};
+  place(wall(20,H,[{cx:10,w:2.4,h:2}],[win(4),win(16)],T),-10,10-T/2);
+  place(wall(20,H,[{cx:4,w:2.4,h:2},{cx:10,w:3.6,h:2},{cx:16,w:2.4,h:2}],[],T),-10,-10-T/2);
+  place(wall(20,H,[],[win(3),win(10),win(17)],T),-10-T/2,10,R);
+  place(wall(20,H,[],[win(3),win(10),win(17)],T),10-T/2,10,R);
+  place(wall(8,H,[{cx:4,w:3.2,h:1.8}],[],T),-4,4-T/2);
+  place(wall(8,H,[{cx:4,w:3.2,h:1.8}],[],T),-4,-4-T/2);
+  place(wall(8,H,[{cx:4,w:2.4,h:1.8}],[],T),-4-T/2,4,R);
+  place(wall(8,H,[{cx:4,w:2.4,h:1.8}],[],T),4-T/2,4,R);
+
+  /* roofs + parapets */
+  var ry=4.17;
+  box(20.7,.35,6.35,mat.roof,0,ry,7.175);box(20.7,.35,6.35,mat.roof,0,ry,-7.175);
+  box(6.35,.35,8,mat.roof,-7.175,ry,0);box(6.35,.35,8,mat.roof,7.175,ry,0);
+  var py=4.65;
+  box(20.7,.6,.3,mat.wall,0,py,10.2);box(20.7,.6,.3,mat.wall,0,py,-10.2);
+  box(.3,.6,20.7,mat.wall,-10.2,py,0);box(.3,.6,20.7,mat.wall,10.2,py,0);
+  box(8.3,.45,.25,mat.wall,0,4.57,3.9);box(8.3,.45,.25,mat.wall,0,4.57,-3.9);
+  box(.25,.45,8.3,mat.wall,-3.9,4.57,0);box(.25,.45,8.3,mat.wall,3.9,4.57,0);
+  /* upper volume */
+  box(9,3.2,5.6,mat.wall,-5.6,5.95,-7.3);
+  box(6.4,1.7,.12,mat.dglass,-5.6,5.9,-4.45);box(7.2,1.9,.12,mat.dglass,-5.6,5.9,-10.14);
+  box(.12,1.7,3.4,mat.dglass,-1.07,5.9,-7.3);
+  /* pergola on roof */
+  [[2.2,-5],[9.2,-5],[2.2,-9.4],[9.2,-9.4]].forEach(function(p){box(.18,2.4,.18,mat.wood,p[0],5.55,p[1])});
+  for(var i=0;i<11;i++)box(.12,.16,4.7,mat.wood,2.2+i*.7,6.8,-7.2);
+  box(7.2,.18,.18,mat.wood,5.7,6.68,-5);box(7.2,.18,.18,mat.wood,5.7,6.68,-9.4);
+
+  /* floors & ground */
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),mat.sand);ground.rotation.x=-R;add(ground,false);
+  box(20,.1,20,mat.floor,0,.05,0,false);
+  box(8,.02,8,mat.zel,0,.11,0,false);
+  box(34,.05,16,mat.lawn,0,.025,19,false);
+  box(3,.07,20,mat.stone,0,.05,20,false);
+  box(24,.12,16,mat.stone,0,.06,-18.2,false);
+  box(12.6,.03,5.6,mat.cope,0,.135,-16.2,false);
+  var water=box(12,.03,5,mat.water,0,.15,-16.2,false);
+
+  /* front doors (open, majorelle blue) + lantern */
+  [-1,1].forEach(function(s){var d=box(1.2,3,.08,mat.blue,s*1.25,1.6,9.35);d.rotation.y=R})
+  box(.5,.8,.5,mat.brass,0,3.25,7.2);box(.34,.6,.34,mat.glow,0,3.25,7.2,false);
+  box(2.4,.02,4,mat.carpet,0,.11,7.2,false);
+  /* window glass */
+  [-6,6].forEach(function(x){box(1.5,2.2,.04,M(0x9BC3DC,{transparent:true,opacity:.35,roughness:.1}),x,2.05,10,false)});
+
+  /* courtyard fountain + orange trees */
+  cyl(1.3,1.4,.5,8,mat.zelB,0,.36,0);
+  var fw=cyl(1.15,1.15,.05,24,mat.water,0,.6,0);
+  cyl(.12,.16,1,12,mat.cope,0,1.1,0);cyl(.5,.22,.18,16,mat.cope,0,1.65,0);cyl(.42,.42,.04,16,mat.water,0,1.74,0);
+  [[3.1,3.1],[-3.1,3.1],[3.1,-3.1],[-3.1,-3.1]].forEach(function(p){
+    box(.8,.6,.8,mat.terra,p[0],.4,p[1]);cyl(.07,.09,1.2,8,mat.trunk,p[0],1.2,p[1]);
+    var f=new THREE.Mesh(new THREE.SphereGeometry(.85,16,12),mat.leaf2);f.position.set(p[0],2.2,p[1]);add(f);
+    for(var k=0;k<7;k++){var a=k*0.9,o=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),mat.orange);o.position.set(p[0]+Math.cos(a)*.78,2.1+Math.sin(k)*.35,p[1]+Math.sin(a)*.78);add(o,false)}
+  });
+
+  /* salon: sedari, carpet, table, lanterns, dining */
+  box(6.2,.42,.85,mat.cream,-6.1,.31,-4.62);box(6.2,.6,.25,mat.blue,-6.1,.82,-4.32);
+  box(.85,.42,5,mat.cream,-9.38,.31,-7.3);box(.25,.6,5,mat.blue,-9.7,.82,-7.3);
+  [-8.4,-6.8,-5.2,-3.6].forEach(function(x,i){box(.45,.4,.15,i%2?mat.teal:mat.saffron,x,.72,-4.48)});
+  box(5,.02,4,mat.carpet,-6.2,.11,-7.3,false);
+  cyl(.75,.75,.08,24,mat.brass,-6.2,.42,-7.3);cyl(.5,.6,.3,24,mat.wood,-6.2,.24,-7.3);
+  [[-6.2,-7.3],[5.8,-7.2]].forEach(function(p){box(.04,.9,.04,mat.brass,p[0],3.5,p[1],false);box(.46,.7,.46,mat.brass,p[0],2.85,p[1]);box(.32,.52,.32,mat.glow,p[0],2.85,p[1],false)});
+  box(3,.08,1.2,mat.wood,5.8,.78,-7.2);
+  [[4.6,-7.75],[4.6,-6.65],[7,-7.75],[7,-6.65]].forEach(function(p){box(.08,.74,.08,mat.wood,p[0],.39,p[1])});
+  [4.8,5.8,6.8].forEach(function(x){box(.5,.45,.5,mat.cream,x,.3,-8.2);box(.5,.45,.5,mat.cream,x,.3,-6.2)});
+  /* pool loungers */
+  [-14.6,-16.2,-17.8].forEach(function(z){box(1.9,.3,.75,mat.cream,8.4,.3,z);var b=box(.7,.6,.75,mat.cream,9.2,.55,z);b.rotation.z=.5});
+  [-14.6,-17.8].forEach(function(z){box(.5,.4,.5,mat.wood,8.4,.32,z+.8)});
+
+  /* palms */
+  function palm(x,z,h,shadow){
+    var g=new THREE.Group(),y=0,px=0,lean=.05+(x*7%3)/50;
+    for(var i=0;i<6;i++){var sg=new THREE.Mesh(new THREE.CylinderGeometry(.2-i*.012,.25-i*.012,h/6+.05,7),mat.trunk);px+=i*lean;sg.position.set(px,y+h/12,0);sg.castShadow=shadow;g.add(sg);y+=h/6}
+    for(var j=0;j<9;j++){var piv=new THREE.Group();piv.position.set(px,y,0);piv.rotation.order='YXZ';piv.rotation.set(0,j/9*Math.PI*2+x,-.38-(j%3)*.12);
+      var f=new THREE.Mesh(new THREE.BoxGeometry(3.3,.04,.62),mat.leaf);f.position.x=1.55;f.castShadow=shadow;piv.add(f);g.add(piv)}
+    g.position.set(x,0,z);g.rotation.y=x*.7;scene.add(g);
+  }
+  [[-4.5,13,7.5],[4.5,13.4,8.2],[-9.5,-13.5,8],[11,-21,9],[-13,4,9],[14,2,7.5],[-14,-23,8.5],[13.5,13,8]].forEach(function(p){palm(p[0],p[1],p[2],true)});
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var n=0;n<70;n++){var a=rnd()*Math.PI*2,r=28+rnd()*70;palm(Math.cos(a)*r,Math.sin(a)*r,6+rnd()*5,false)}
+
+  /* Atlas mountains */
+  [[-140,-260,70,30],[-60,-280,85,38],[30,-270,66,28],[120,-290,90,36],[200,-260,60,24],[-220,-250,64,22]].forEach(function(m){
+    var c=new THREE.Mesh(new THREE.ConeGeometry(m[2],m[3],6),mat.mount);c.position.set(m[0],m[3]/2-2,m[1]);scene.add(c);
+    var s=new THREE.Mesh(new THREE.ConeGeometry(m[2]*.22,m[3]*.22,6),mat.snow);s.position.set(m[0],m[3]-m[3]*.11-2,m[1]);scene.add(s);
+  });
+
+  /* camera path (scroll drives the parameter) */
+  function V(a){return new THREE.Vector3(a[0],a[1],a[2])}
+  var P=[[30,24,44],[7,6.5,28],[0,2.3,17],[0,1.7,11.4],[0,1.7,7],[1.5,1.7,2.6],[1.9,1.7,-2.2],[.7,1.7,-6.2],[0,1.8,-9],[0,2.5,-12.6],[4,6.5,-27],[24,19,-42]].map(V);
+  var L=[[0,2,0],[0,3,6],[0,2.2,8],[0,1.8,4],[0,1.5,0],[-.4,1,-.4],[-2,1.4,-6],[-6,1.1,-7.5],[0,1.3,-16],[0,.6,-17.5],[0,1.5,-10],[0,3,-4]].map(V);
+  var pc=new THREE.CatmullRomCurve3(P,false,'centripetal'),lc=new THREE.CatmullRomCurve3(L,false,'centripetal');
+
+  function resize(){var w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<.8?70:55;camera.updateProjectionMatrix()}
+  window.addEventListener('resize',resize);resize();
+
+  var cur=scrollProgress(),first=true,clock=new THREE.Clock();
+  function frame(){
+    var target=scrollProgress();
+    cur+= (target-cur)*(reduce?1:.08);if(Math.abs(target-cur)<1e-5)cur=target;
+    camera.position.copy(pc.getPoint(cur));camera.lookAt(lc.getPoint(cur));
+    var t=clock.getElapsedTime();mat.water.emissiveIntensity=.32+Math.sin(t*1.4)*.06;
+    renderer.render(scene,camera);updateUI(cur);
+    if(first){first=false;loader.classList.add('gone')}
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+
+</body>
+</html>
