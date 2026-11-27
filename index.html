@@ -339,9 +339,8 @@ footer{padding-block:clamp(56px,8vw,96px) calc(32px + env(safe-area-inset-bottom
   function glideTo(y){
     var max=document.documentElement.scrollHeight-window.innerHeight;
     y=Math.max(0,Math.min(max,y));
-    if(reduce){window.scrollTo(0,y);return}
     var from=window.scrollY,dist=y-from;if(Math.abs(dist)<2)return;
-    var dur=Math.min(2600,Math.max(1000,900+Math.abs(dist)/window.innerHeight*160));
+    var dur=reduce?1100:Math.min(2600,Math.max(1000,900+Math.abs(dist)/window.innerHeight*160));
     var id=++glideId,t0=performance.now();
     (function step(now){
       if(id!==glideId)return;
